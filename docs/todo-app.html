@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A to-do app that plays like a role-playing game | Mislav Jelić</title>
+    <meta name="description" content="Projects by Mislav Jelić: evolutionary computation, machine learning, and full-stack and mobile software." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="top-left">
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="drawer" data-open="drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">All projects</span>
+        </button>
+        <a class="top-name" href="./index.html">Mislav Jelić</a>
+      </div>
+      <nav aria-label="Site">
+        <a href="#contact" data-open="contact">Contact</a>
+      </nav>
+    </header>
+
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="drawer-title">Projects</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="./todo-app.html">A to-do app that plays like a role-playing game<span>Personal project, in development</span></a></li>
+        <li><a href="./implicit-sr.html">Finding the equation behind a curve<span>Master's thesis, 2026</span></a></li>
+        <li><a href="./snake.html">Snakes that learn to play Snake<span>University team project, 2022</span></a></li>
+        <li><a href="./index.html#chess">Backend for a chess club's training site<span>University team project</span></a></li>
+        <li><a href="./function-game.html">Guessing a hidden function<span>Bachelor's thesis, 2023</span></a></li>
+        <li><a href="./index.html#smaller">Smaller projects<span>ESP32, this site's generator, a coding agent and more</span></a></li>
+      </ul>
+      </div>
+    </dialog>
+
+    <dialog class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="contact-title">Contact</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <p>Mislav Jelić, Zagreb, Croatia.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:mislavjl@gmail.com">mislavjl@gmail.com</a> <button class="copy" type="button" data-copy="mislavjl@gmail.com">Copy</button></dd></div>
+        <!-- <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-PROFILE">linkedin.com/in/YOUR-PROFILE</a></dd></div> -->
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Mislav365">github.com/Mislav365</a></dd></div>
+      </dl>
+      </div>
+    </dialog>
+
+    <main>
+      <article><div><h1>A to-do app that plays like a role-playing game</h1><p><i>Personal project, still in development. React Native with Expo, TypeScript, Zustand and Jest. About 29,000 lines.</i></p><p>Each task carries a reward: experience points and coins. Completing it adds experience to the stats and skills it is linked to (the app starts you with Body, Mind and Soul), and they level up along a curve you can configure.</p><p><i>The screenshots on this page were captured from the web build with sample data.</i></p><h2>Tasks and rewards</h2><p>A task has a priority, a difficulty, due and start dates, subtasks and repeat rules. You choose which stats and skills it feeds, and the app suggests the reward from the priority and difficulty. Ticking it off plays the reward: bars fill, coins count up.</p><p>Tasks can repeat by start date, by due date or on specific dates, and a repeating task keeps a streak that resets when you miss an occurrence. The list can be filtered, sorted and grouped by task list, skill or stat. Several tasks can be edited at once, a deleted task can be brought back from an undo prompt, and a task you create often can be saved as a template.</p><p>The status screen is the character sheet. It shows an overall level, each stat and skill with its progress to the next level, and a showcase for achievements you want to display. With the full game on, experience earned by a skill also flows into the stats that skill is linked to, so practising guitar raises Guitar, Mind and Soul together.</p><div class="stage shots"><p><img src="./images/app-tasks.jpg" alt="The task list: guitar practice tasks, each showing its experience and coin rewards"></img> <img src="./images/app-task-form.jpg" alt="The new task form with stats, skills, priority and difficulty"></img> <img src="./images/app-reward.jpg" alt="The reward banner after finishing a task, showing experience added to Mind, Soul and Guitar"></img> <img src="./images/app-status.jpg" alt="The status screen with overall level, three stats and the Guitar skill"></img></p><p><i>The task list, creating a task, the reward banner, and the status screen it feeds.</i></p></div><h2>Quests and skills</h2><p>A skill comes with a pool of quests. Setting one up deals you a starter routine, and you can reroll any task you don't want. After that the quest board draws a daily, weekly or monthly quest whenever you ask, picking ones that fit your current level. Everything lands on the calendar.</p><p>The pool can come from any chatbot. The app writes a prompt for you to copy; the chatbot interviews you about your goal and level and answers with batches of quests, and you paste them back in. Each quest carries the skill level it suits, so the pool works as a ladder: the board only deals quests within reach of your current level, and harder ones open up as the skill grows. Importing the same batch twice does not create duplicates.</p><p>The calendar has a month view with a marker on each day that has tasks, and a day view on a timeline. Finished tasks stay visible, struck through.</p><div class="stage shots"><p><img src="./images/app-routine-setup.jpg" alt="Setting up the Guitar skill: six starter tasks, each of which can be rerolled"></img> <img src="./images/app-quest-board.jpg" alt="The quest board: choose a cadence and a focus, then draw a quest"></img> <img src="./images/app-calendar-month.jpg" alt="The calendar's month view with dots on days that have tasks"></img> <img src="./images/app-calendar.jpg" alt="The calendar's day view with completed tasks"></img></p><p><i>Setting up a skill, the quest board, and the calendar by month and by day.</i></p></div><h2>Achievements</h2><p>Achievements are yours to define. Each has a reward and any number of unlock conditions: completions of one task, a streak, total tasks done, active days, a level reached, coins or items. With conditions, an achievement tracks its own progress and unlocks itself.</p><p>The reward can be coins, experience for chosen stats and skills, or both. A condition can unlock once or repeat every so many completions, and when an achievement has several conditions they must all hold at once. An achievement with no conditions is one you mark complete by hand. Achievements are grouped into categories, each showing how many you have unlocked, and setting up a skill adds its own milestones.</p><div class="stage shots three"><p><img src="./images/app-achievements.jpg" alt="The achievements list with progress bars and coin rewards"></img> <img src="./images/app-achievement-form.jpg" alt="The new achievement form with a reward and one unlock condition"></img> <img src="./images/app-condition.jpg" alt="Choosing a condition type: total tasks completed, ten times"></img></p><p><i>Achievements with their progress, creating one, and choosing its unlock condition.</i></p></div><h2>The shop</h2><p>Coins are for spending. You stock the shop yourself with rewards that mean something to you, set a price and an optional stock limit, and buy them when you have earned enough. Purchases go to your inventory.</p><p>An item and its shop listing are separate things. You define an item once, with a name, a description and an emoji or picture, and then list it at whatever price and stock you like. The idea is to tie real rewards to real work: an evening off costs coins, and coins only come from finished tasks.</p><div class="stage shots three"><p><img src="./images/app-shop.jpg" alt="The shop with one listing, Movie night, priced at 50 coins"></img> <img src="./images/app-purchase.jpg" alt="The purchase confirmation for Movie night"></img> <img src="./images/app-inventory.jpg" alt="The inventory holding one Movie night, with 23 coins left"></img></p><p><i>A reward in the shop, buying it, and the inventory afterwards.</i></p></div><h2>Statistics and navigation</h2><p>The statistics screen keeps streaks, completions, coins earned and spent, focus time and a daily mood check-in, with charts over the last week and month.</p><p>Once a day the app asks how yesterday went on a five-point scale and plots the answers next to your completions. Experience is charted per stat and per skill over thirty days. The side drawer reaches every section, and backup and restore writes everything to a single file.</p><div class="stage shots three"><p><img src="./images/app-statistics.jpg" alt="The statistics screen: streaks, completions, coins and a chart of the last seven days"></img> <img src="./images/app-drawer.jpg" alt="The side drawer with every section of the app"></img> <img src="./images/app-settings.jpg" alt="The settings screen with switches for task rewards, stats and skills, and the levelling curve"></img></p><p><i>Statistics, the side drawer, and the settings that control the game.</i></p></div><h2>Ten themes</h2><p>The appearance screen offers ten colour themes, dark and light, and previews each one on a small mock-up of the app before you choose. A theme changes the whole interface, not only an accent colour.</p><div class="stage shots three"><p><img src="./images/app-appearance.jpg" alt="The appearance screen with ten themes and a live preview"></img> <img src="./images/app-theme-forest.jpg" alt="The task list in the Forest theme"></img> <img src="./images/app-theme-light.jpg" alt="The status screen in the Light theme"></img></p><p><i>The theme picker with its live preview, then the Forest and Light themes.</i></p></div><h2>Or no game at all</h2><p>Not everyone wants points. Task rewards, stats and skills each have their own switch. With rewards off the app becomes a plain to-do list: the reward lines disappear and so do the status and shop tabs. Nothing is deleted, so switching back on picks up where you left off.</p><p>The switches can be mixed. Stats without skills gives a few broad attributes, skills without stats tracks only specific abilities, and both together is the full game. The levelling curve is a setting too: linear, where each level costs a fixed amount more than the last, or progressive, where levels are cheap at first and expensive later. Reward animations and sounds can be turned off separately.</p><div class="stage shots three"><p><img src="./images/app-plain.jpg" alt="The task list with rewards switched off: no experience or coins, and only three tabs"></img></p><p><i>The same tasks with rewards switched off.</i></p></div><h2>Plans written by a language model</h2><p>A goal wizard asks what you want to achieve, how experienced you are and how much time you have. The app sends that to a language model and asks for a routine: tasks, cadence, and achievements to aim for. Without an API key it falls back to built-in templates.</p><p>Two decisions keep this reliable. The model must answer in a fixed JSON structure, so the reply always parses. And the model never picks reward numbers. It only rates each task's priority and difficulty, and the app derives experience and coins from those, then clamps every value before anything reaches the store. An optional slower mode has the model research established methods for the goal first.</p><h2>How it is built</h2><p>All state lives in one Zustand store that is saved to the device. The saved data has a version number and a migration function, and backup import runs through the same migrations, so an old backup still loads after the data format changes.</p><p>The logic for rewards, levels, repeats, quests and achievements is kept in plain functions outside the screens. That is what the 271 tests cover.</p><h2>What comes next</h2><p>The app works today as a single-device, offline app. Three things are planned.</p><ul><li><b>Accounts and sync.</b> Sign in on the phone and on the web and see the same data on both, with backups kept on the account instead of in a file you export by hand.</li><li><b>Voice commands.</b> Creating and completing tasks, setting up achievements and the rest of the everyday actions by voice. This still needs work before it is usable.</li><li><b>A social side.</b> Further out: linking up with people working on the same skills, at a similar level or nearby, to take on quests together and share progress.</li></ul><div class="next"><p><a href="./implicit-sr.html">Next project: finding the equation behind a curve</a> <a href="./index.html">All projects</a></p></div></div></article>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-note">This site is plain HTML, generated from Markdown by <a href="./site-generator.html">a static site generator I wrote in Python</a>.</p>
+    </footer>
+<script>
+(function () {
+  /* Open every page at the top. Some viewers (an embedded preview, for one) keep the old scroll position when a link loads a new page. */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    if (location.hash) return;
+    try { window.scrollTo(0, 0); document.documentElement.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  toTop();
+  window.addEventListener("DOMContentLoaded", toTop);
+  window.addEventListener("load", toTop);
+  window.addEventListener("pageshow", toTop);
+
+  /* The projects drawer and the contact window */
+  function open(id) {
+    var d = document.getElementById(id);
+    if (d && d.showModal && !d.open) d.showModal();
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var opener = t.closest && t.closest("[data-open]");
+    if (opener) { ev.preventDefault(); open(opener.getAttribute("data-open")); return; }
+    if (t.closest && t.closest("[data-close]")) { t.closest("dialog").close(); return; }
+    if (t.tagName === "DIALOG") { t.close(); return; } /* a click on the dimmed area outside the panel */
+    var link = t.closest && t.closest("dialog a[href]");
+    if (link) { link.closest("dialog").close(); }
+    var copy = t.closest && t.closest("[data-copy]");
+    if (copy) {
+      try {
+        navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(function () {
+          copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+        });
+      } catch (e) {}
+    }
+  });
+  /* Mark the page you are on in the drawer */
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".drawer-list a").forEach(function (a) {
+    if (a.getAttribute("href").split("/").pop() === here) a.setAttribute("aria-current", "page");
+  });
+  if (location.hash === "#contact") open("contact");
+})();
+</script>
+  </body>
+</html>

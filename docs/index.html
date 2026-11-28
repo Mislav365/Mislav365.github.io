@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Machine learning and software projects | Mislav Jelić</title>
+    <meta name="description" content="Projects by Mislav Jelić: evolutionary computation, machine learning, and full-stack and mobile software." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="top-left">
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="drawer" data-open="drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">All projects</span>
+        </button>
+        <a class="top-name" href="./index.html">Mislav Jelić</a>
+      </div>
+      <nav aria-label="Site">
+        <a href="#contact" data-open="contact">Contact</a>
+      </nav>
+    </header>
+
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="drawer-title">Projects</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="./todo-app.html">A to-do app that plays like a role-playing game<span>Personal project, in development</span></a></li>
+        <li><a href="./implicit-sr.html">Finding the equation behind a curve<span>Master's thesis, 2026</span></a></li>
+        <li><a href="./snake.html">Snakes that learn to play Snake<span>University team project, 2022</span></a></li>
+        <li><a href="./index.html#chess">Backend for a chess club's training site<span>University team project</span></a></li>
+        <li><a href="./function-game.html">Guessing a hidden function<span>Bachelor's thesis, 2023</span></a></li>
+        <li><a href="./index.html#smaller">Smaller projects<span>ESP32, this site's generator, a coding agent and more</span></a></li>
+      </ul>
+      </div>
+    </dialog>
+
+    <dialog class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="contact-title">Contact</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <p>Mislav Jelić, Zagreb, Croatia.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:mislavjl@gmail.com">mislavjl@gmail.com</a> <button class="copy" type="button" data-copy="mislavjl@gmail.com">Copy</button></dd></div>
+        <!-- <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-PROFILE">linkedin.com/in/YOUR-PROFILE</a></dd></div> -->
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Mislav365">github.com/Mislav365</a></dd></div>
+      </dl>
+      </div>
+    </dialog>
+
+    <main>
+      <article><div><div class="hero"><div class="intro"><h1>Machine learning and software projects</h1><p>I'm Mislav Jelić, a computer engineer from Zagreb. My own projects are mostly evolutionary computation: searches that breed equations, game-playing agents and small programs until one of them works. Around that I do full-stack and mobile development, including two years as a student developer at Ericsson Nikola Tesla.</p><p><i>I work in Python, C++, TypeScript and Java, with React and React Native, PostgreSQL and Docker.</i></p></div><div class="stage curves"><p><img src="./images/curve-circle.svg" alt="Circle: noisy points and the recovered curve"></img> <img src="./images/curve-hyperbola.svg" alt="Hyperbola: noisy points and the recovered curve"></img> <img src="./images/curve-rational.svg" alt="The curve xy = 1: noisy points and the recovered curve"></img> <img src="./images/curve-trig.svg" alt="A trigonometric curve: noisy points and the recovered curve"></img> <img src="./images/curve-poly-mixed.svg" alt="A cubic curve: noisy points and the recovered curve"></img></p><p><i>Five equations my genetic programming search recovered, each from 500 noisy points. Grey is the data, red is the equation it found.</i></p></div></div><div class="project" id="todo"><div class="text"><h2>A to-do app that plays like a role-playing game</h2><p><i>Personal project, still in development. React Native, TypeScript.</i></p><p>Finishing a task earns experience and coins. Experience levels up the skills the task belongs to, coins buy rewards you define yourself, and a quest board deals out daily, weekly and monthly quests. Every part of the game can be switched off, down to a plain to-do list. About 29,000 lines, with 271 automated tests.</p><p><a href="./todo-app.html">See the whole app</a></p></div><div class="stage shots three"><p><img src="./images/app-tasks.jpg" alt="The task list with experience and coin rewards on each task"></img> <img src="./images/app-reward.jpg" alt="The reward banner after finishing a task"></img> <img src="./images/app-status.jpg" alt="The status screen with levels for stats and skills"></img></p></div></div><div class="project flip" id="thesis"><div class="text"><h2>Finding the equation behind a curve</h2><p><i>Master's thesis, 2026. Python.</i></p><p>Symbolic regression normally looks for a formula of the form y = f(x). A circle has no such formula, so I worked on the harder version: finding an implicit equation F(x, y) = 0 from points alone. I wrote the fitness function that makes this work for two kinds of genetic programming, then benchmarked them against five established tools on ten curves.</p><p><a href="./implicit-sr.html">Read how it works and where it fails</a></p></div><div class="stage figure wide"><p><img src="./images/plot-gap-folium.svg" alt="A benchmark result on the folium of Descartes: the recovered curve follows the long arm but cuts through the loop"></img></p><p><i>One finding from the benchmark: this result scores R² = 0.999986, and the curve is plainly wrong.</i></p></div></div><div class="project" id="snake"><div class="text"><h2>Snakes that learn to play Snake</h2><p><i>University team project, 2022. C++.</i></p><p>Up to four snakes on one board, each controlled by a model that was evolved, not programmed: a neural network, a genetic programming tree or a Cartesian genetic programming graph. I wrote the base class for the AI snakes, the manager that runs and breeds each generation, the save format for trained snakes, the neural network model and the Hamiltonian snake.</p><p><a href="./snake.html">Read how the snakes see and learn</a></p></div><div class="stage pair"><p><img src="./images/snake-game.png" alt="The game window: a green snake and a red snake on a black board with an apple, and a score panel showing both at 4"></img> <img src="./images/snake-vision.svg" alt="Diagram: seven rays leave the snake's head; one reaches an apple and one reaches another snake in the next cell"></img></p><p><i>The game, and a diagram of the seven rays a snake sees along.</i></p></div></div><div class="project flip" id="chess"><div class="text"><h2>Backend for a chess club's training site</h2><p><i>University team project. Java, Spring Boot.</i></p><p>A web application for a chess club: coaches schedule trainings and tournaments, members sign up, and everyone gets a daily tactic to solve. I built most of the backend, a REST API in layers of controllers, services and repositories with token-based login. Admins, coaches, members and guests each see and can do different things.</p><p>The daily tactic checks a member's moves against the solution and awards points on a leaderboard. Members can rate a puzzle or report a mistake in its solution, and a coach reviews each report. The backend also keeps the club's news and its membership fees, including who has not paid.</p></div><div class="stage figure wide"><p><img src="./images/chess-daily-tactic.png" alt="The daily tactic page: a chess board behind a dialog for rating the puzzle and reporting an error in its solution"></img></p><p><i>The daily tactic after a wrong answer, with the form to rate the puzzle or report an error. The interface is in Croatian; a teammate built the front end.</i></p></div></div><div class="project" id="bachelor"><div class="text"><h2>Guessing a hidden function in as few questions as possible</h2><p><i>Bachelor's thesis, 2023. C++.</i></p><p>One player picks a function, the other may ask for its value at a few points and has to work out what it is. I built two guessers, one using genetic programming and one a neural network, and had them choose their own questions with active learning: each asks about the point whose answer should teach it the most.</p><p><a href="./function-game.html">Read how the two compared</a></p></div><div class="stage figure wide"><p><img src="./images/chart-log-generations.svg" alt="Chart: on ten logarithmic functions genetic programming needed 12 to 33 generations and the neural network 45 to 257"></img></p><p><i>Generations each model needed on ten logarithmic functions.</i></p></div></div><div class="small" id="smaller"><div class="lead"><h2>Smaller projects</h2><p><i>Everything here except the ESP32 build started as a guided project on Boot.dev.</i></p></div><div class="list"><div class="item"><h3>Clap-controlled music on an ESP32</h3><p>A university team project. A microcontroller picks up claps and tells a music application what to do. One of several ESP32 hardware builds.</p></div><div class="item"><h3>Static site generator</h3><p>Python. It turns Markdown into HTML and builds this site. <a href="./site-generator.html">How it works</a></p></div><div class="item"><h3>Command-line coding agent</h3><p>Python. It gives a language model four tools (list files, read a file, write a file, run a Python file) and lets it work in a loop until the task is done.</p></div><div class="item"><h3>Pokédex for the terminal</h3><p>TypeScript. A small interactive shell over a public web API, with a response cache and tests.</p></div><div class="item"><h3>Asteroids clone</h3><p>Python with pygame.</p></div></div></div></div></article>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-note">This site is plain HTML, generated from Markdown by <a href="./site-generator.html">a static site generator I wrote in Python</a>.</p>
+    </footer>
+<script>
+(function () {
+  /* Open every page at the top. Some viewers (an embedded preview, for one) keep the old scroll position when a link loads a new page. */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    if (location.hash) return;
+    try { window.scrollTo(0, 0); document.documentElement.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  toTop();
+  window.addEventListener("DOMContentLoaded", toTop);
+  window.addEventListener("load", toTop);
+  window.addEventListener("pageshow", toTop);
+
+  /* The projects drawer and the contact window */
+  function open(id) {
+    var d = document.getElementById(id);
+    if (d && d.showModal && !d.open) d.showModal();
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var opener = t.closest && t.closest("[data-open]");
+    if (opener) { ev.preventDefault(); open(opener.getAttribute("data-open")); return; }
+    if (t.closest && t.closest("[data-close]")) { t.closest("dialog").close(); return; }
+    if (t.tagName === "DIALOG") { t.close(); return; } /* a click on the dimmed area outside the panel */
+    var link = t.closest && t.closest("dialog a[href]");
+    if (link) { link.closest("dialog").close(); }
+    var copy = t.closest && t.closest("[data-copy]");
+    if (copy) {
+      try {
+        navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(function () {
+          copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+        });
+      } catch (e) {}
+    }
+  });
+  /* Mark the page you are on in the drawer */
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".drawer-list a").forEach(function (a) {
+    if (a.getAttribute("href").split("/").pop() === here) a.setAttribute("aria-current", "page");
+  });
+  if (location.hash === "#contact") open("contact");
+})();
+</script>
+  </body>
+</html>

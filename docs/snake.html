@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snakes that learn to play Snake | Mislav Jelić</title>
+    <meta name="description" content="Projects by Mislav Jelić: evolutionary computation, machine learning, and full-stack and mobile software." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="top-left">
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="drawer" data-open="drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">All projects</span>
+        </button>
+        <a class="top-name" href="./index.html">Mislav Jelić</a>
+      </div>
+      <nav aria-label="Site">
+        <a href="#contact" data-open="contact">Contact</a>
+      </nav>
+    </header>
+
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="drawer-title">Projects</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="./todo-app.html">A to-do app that plays like a role-playing game<span>Personal project, in development</span></a></li>
+        <li><a href="./implicit-sr.html">Finding the equation behind a curve<span>Master's thesis, 2026</span></a></li>
+        <li><a href="./snake.html">Snakes that learn to play Snake<span>University team project, 2022</span></a></li>
+        <li><a href="./index.html#chess">Backend for a chess club's training site<span>University team project</span></a></li>
+        <li><a href="./function-game.html">Guessing a hidden function<span>Bachelor's thesis, 2023</span></a></li>
+        <li><a href="./index.html#smaller">Smaller projects<span>ESP32, this site's generator, a coding agent and more</span></a></li>
+      </ul>
+      </div>
+    </dialog>
+
+    <dialog class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="contact-title">Contact</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <p>Mislav Jelić, Zagreb, Croatia.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:mislavjl@gmail.com">mislavjl@gmail.com</a> <button class="copy" type="button" data-copy="mislavjl@gmail.com">Copy</button></dd></div>
+        <!-- <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-PROFILE">linkedin.com/in/YOUR-PROFILE</a></dd></div> -->
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Mislav365">github.com/Mislav365</a></dd></div>
+      </dl>
+      </div>
+    </dialog>
+
+    <main>
+      <article><div><h1>Snakes that learn to play Snake</h1><p><i>University team project, 2022. Team of five, supervised by Prof. Domagoj Jakobović. C++ and SFML, about 3,500 lines.</i></p><h2>What it is</h2><p>A version of Snake where the players are evolved, not programmed. Up to four snakes share one board and compete for the same apples. Each is controlled by one of three kinds of model: a neural network, a genetic programming tree, or a Cartesian genetic programming graph. A human can join with the arrow keys, and there is a reference snake that follows a Hamiltonian cycle around the board and so never crashes.</p><p>The program has two modes. In learn mode it trains a population and you can speed it up, slow it down, or save the best snake. In play mode it loads saved snakes and lets them play each other or you. A config file sets the board size, the number of snakes and the parameters of each model.</p><div class="stage pair"><p><img src="./images/snake-game.png" alt="The game window: a green snake and a red snake on a black board with an apple, and a score panel showing both at 4"></img> <img src="./images/snake-vision.svg" alt="Diagram: seven rays leave the snake's head; one reaches an apple and one reaches another snake in the next cell"></img></p><p><i>Left: the game, with two snakes after the same apple. Right: a diagram of what a snake sees. The solid rays report something, the dashed ones report nothing.</i></p></div><h2>How a snake sees</h2><p>Every AI snake looks along seven rays from its head: every direction except straight back into its own body. Each ray reports two numbers, a distance and what it found. An apple is reported however far away it is. A wall or a snake is only reported when it is in the very next cell. Those fourteen numbers are the only input a model gets, and it answers with one of three moves: straight, left or right.</p><h2>How they learn</h2><p>One generation is 100 games played at once. When every snake has died, the generation manager sorts them all by score and picks the parents of the next generation, either the top few or a random draw weighted towards the top. Parents are crossed and mutated to fill the next 100 games, and it starts again.</p><h2>My part</h2><ul><li>The base class every AI snake inherits from.</li><li>The generation manager: running the games, ranking the snakes, selecting parents and building the next generation.</li><li>The save format. A trained snake is written to a small text file and can be loaded straight into play mode, whichever of the three models it uses.</li><li>The neural network model: a small network whose weights are the genes that get crossed and mutated.</li><li>The Hamiltonian snake, the reference player that zigzags through every cell of the board in a fixed cycle.</li></ul><p><a href="https://gitlab.com/lnestic/projekt-r-zmijica">Source code on GitLab</a></p><div class="next"><p><a href="./function-game.html">Next project: guessing a hidden function in as few questions as possible</a> <a href="./index.html">All projects</a></p></div></div></article>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-note">This site is plain HTML, generated from Markdown by <a href="./site-generator.html">a static site generator I wrote in Python</a>.</p>
+    </footer>
+<script>
+(function () {
+  /* Open every page at the top. Some viewers (an embedded preview, for one) keep the old scroll position when a link loads a new page. */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    if (location.hash) return;
+    try { window.scrollTo(0, 0); document.documentElement.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  toTop();
+  window.addEventListener("DOMContentLoaded", toTop);
+  window.addEventListener("load", toTop);
+  window.addEventListener("pageshow", toTop);
+
+  /* The projects drawer and the contact window */
+  function open(id) {
+    var d = document.getElementById(id);
+    if (d && d.showModal && !d.open) d.showModal();
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var opener = t.closest && t.closest("[data-open]");
+    if (opener) { ev.preventDefault(); open(opener.getAttribute("data-open")); return; }
+    if (t.closest && t.closest("[data-close]")) { t.closest("dialog").close(); return; }
+    if (t.tagName === "DIALOG") { t.close(); return; } /* a click on the dimmed area outside the panel */
+    var link = t.closest && t.closest("dialog a[href]");
+    if (link) { link.closest("dialog").close(); }
+    var copy = t.closest && t.closest("[data-copy]");
+    if (copy) {
+      try {
+        navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(function () {
+          copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+        });
+      } catch (e) {}
+    }
+  });
+  /* Mark the page you are on in the drawer */
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".drawer-list a").forEach(function (a) {
+    if (a.getAttribute("href").split("/").pop() === here) a.setAttribute("aria-current", "page");
+  });
+  if (location.hash === "#contact") open("contact");
+})();
+</script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Static site generator | Mislav Jelić</title>
+    <meta name="description" content="Projects by Mislav Jelić: evolutionary computation, machine learning, and full-stack and mobile software." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="top-left">
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="drawer" data-open="drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="visually-hidden">All projects</span>
+        </button>
+        <a class="top-name" href="./index.html">Mislav Jelić</a>
+      </div>
+      <nav aria-label="Site">
+        <a href="#contact" data-open="contact">Contact</a>
+      </nav>
+    </header>
+
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="drawer-title">Projects</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="./todo-app.html">A to-do app that plays like a role-playing game<span>Personal project, in development</span></a></li>
+        <li><a href="./implicit-sr.html">Finding the equation behind a curve<span>Master's thesis, 2026</span></a></li>
+        <li><a href="./snake.html">Snakes that learn to play Snake<span>University team project, 2022</span></a></li>
+        <li><a href="./index.html#chess">Backend for a chess club's training site<span>University team project</span></a></li>
+        <li><a href="./function-game.html">Guessing a hidden function<span>Bachelor's thesis, 2023</span></a></li>
+        <li><a href="./index.html#smaller">Smaller projects<span>ESP32, this site's generator, a coding agent and more</span></a></li>
+      </ul>
+      </div>
+    </dialog>
+
+    <dialog class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="panel">
+      <div class="panel-head">
+        <h2 id="contact-title">Contact</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <p>Mislav Jelić, Zagreb, Croatia.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:mislavjl@gmail.com">mislavjl@gmail.com</a> <button class="copy" type="button" data-copy="mislavjl@gmail.com">Copy</button></dd></div>
+        <!-- <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-PROFILE">linkedin.com/in/YOUR-PROFILE</a></dd></div> -->
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Mislav365">github.com/Mislav365</a></dd></div>
+      </dl>
+      </div>
+    </dialog>
+
+    <main>
+      <article><div><h1>Static site generator</h1><p><i>Python, standard library only. 104 unit tests.</i></p><p>This site is written as Markdown files. A generator I wrote turns them into the HTML pages you are reading. There is no framework behind it.</p><h2>How it works</h2><ol><li>The Markdown text is split into blocks: headings, paragraphs, lists, quotes and code.</li><li>Inside each block, the inline syntax (bold, italic, code, links, images) is split into a flat list of text nodes. Styles can nest, so text can be bold and italic at once.</li><li>The text nodes become a tree of HTML nodes. Leaf nodes hold text, parent nodes hold children.</li><li>The tree renders itself to an HTML string, which is dropped into a page template.</li><li>Links are rewritten for the address the site is hosted at, so the same source works at a domain root or in a subfolder.</li></ol><h2>Layout containers</h2><p>Markdown alone gives one column of text. To lay a page out, a block of content can be wrapped in a named container, and containers can be nested. The generator turns each one into an element with that name as its class, and the stylesheet does the rest. The two-column project rows and the dark picture panels on this site are all containers.</p><pre><code>::: stage
+![A plot](/images/plot.png)
+_Its caption_
+:::
+</code></pre><pre><code>text = "This is **bold** and a [link](https://example.com)"
+nodes = text_to_textnodes(text)
+</code></pre><p>That call returns four nodes: plain text, bold text, plain text, and a link.</p><h2>What it does not do</h2><p>It has no nested lists, it flattens the indentation inside code blocks, and it does not escape HTML characters in text. I know where each of those lives in the parser, and they are next on the list.</p><p><i>Started as a guided project on Boot.dev and extended since, most recently with layout containers for this site.</i></p><div class="next"><p><a href="./todo-app.html">Next project: a to-do app that plays like a role-playing game</a> <a href="./index.html">All projects</a></p></div></div></article>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-note">This site is plain HTML, generated from Markdown by <a href="./site-generator.html">a static site generator I wrote in Python</a>.</p>
+    </footer>
+<script>
+(function () {
+  /* Open every page at the top. Some viewers (an embedded preview, for one) keep the old scroll position when a link loads a new page. */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  function toTop() {
+    if (location.hash) return;
+    try { window.scrollTo(0, 0); document.documentElement.scrollIntoView({ block: "start" }); } catch (e) {}
+  }
+  toTop();
+  window.addEventListener("DOMContentLoaded", toTop);
+  window.addEventListener("load", toTop);
+  window.addEventListener("pageshow", toTop);
+
+  /* The projects drawer and the contact window */
+  function open(id) {
+    var d = document.getElementById(id);
+    if (d && d.showModal && !d.open) d.showModal();
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var opener = t.closest && t.closest("[data-open]");
+    if (opener) { ev.preventDefault(); open(opener.getAttribute("data-open")); return; }
+    if (t.closest && t.closest("[data-close]")) { t.closest("dialog").close(); return; }
+    if (t.tagName === "DIALOG") { t.close(); return; } /* a click on the dimmed area outside the panel */
+    var link = t.closest && t.closest("dialog a[href]");
+    if (link) { link.closest("dialog").close(); }
+    var copy = t.closest && t.closest("[data-copy]");
+    if (copy) {
+      try {
+        navigator.clipboard.writeText(copy.getAttribute("data-copy")).then(function () {
+          copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+        });
+      } catch (e) {}
+    }
+  });
+  /* Mark the page you are on in the drawer */
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".drawer-list a").forEach(function (a) {
+    if (a.getAttribute("href").split("/").pop() === here) a.setAttribute("aria-current", "page");
+  });
+  if (location.hash === "#contact") open("contact");
+})();
+</script>
+  </body>
+</html>
